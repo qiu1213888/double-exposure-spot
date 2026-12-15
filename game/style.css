@@ -1,0 +1,62 @@
+/* Double Exposure — page chrome only. Everything playable is drawn on the
+   canvas itself, so this file just centres it on a dark atelier wall and
+   scales it down to fit smaller windows without ever cropping the twin
+   pictures (the aspect ratio is locked by the canvas bitmap). */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #2b2438 0%, #1a1626 55%, #100d18 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #efe6d4;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+#game {
+  width: min(1280px, 98vw, calc((100vh - 40px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 14px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(232, 179, 75, 0.25),
+    0 0 90px rgba(232, 179, 75, 0.07);
+  outline: none;
+  cursor: crosshair;
+  background: #17131f;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game:focus-visible {
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 2px rgba(127, 209, 192, 0.8);
+}
+
+#fallback {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #b9ab8f;
+  display: none;
+}
+
+/* The fallback line only appears if the module script never booted;
+   game.js adds .booted to <body> as its first act. */
+body:not(.booted) #fallback { display: block; }
